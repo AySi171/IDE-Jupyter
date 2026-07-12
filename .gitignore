@@ -1,0 +1,42 @@
+```
+# Dependencies
+jupyter_ide/__pycache__/
+
+# Virtual environments
+jupyter_ide/venv/
+jupyter_ide/.venv/
+
+# Logs
+jupyter_ide/*.log
+
+# Environment files
+jupyter_ide/.env
+jupyter_ide/.env.local
+jupyter_ide/*.env.*
+
+# IDE files
+jupyter_ide/.vscode/
+jupyter_ide/.idea/
+
+# Compiled Python files
+jupyter_ide/*.pyc
+jupyter_ide/**/*.pyc
+
+# Coverage reports
+jupyter_ide/coverage/
+jupyter_ide/htmlcov/
+jupyter_ide/.coverage
+
+# Build artifacts
+jupyter_ide/dist/
+jupyter_ide/build/
+jupyter_ide/target/
+
+# Temporary files
+jupyter_ide/*.tmp
+jupyter_ide/*.swp
+
+# OS generated files
+jupyter_ide/.DS_Store
+jupyter_ide/Thumbs.db
+```

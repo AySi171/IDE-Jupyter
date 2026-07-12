@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter IDE with Python Debugger</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Jupyter IDE with UI Debugger</h1>
+            <div class="toolbar">
+                <button id="runBtn" class="btn btn-primary">▶ Run Cell</button>
+                <button id="debugBtn" class="btn btn-warning">🐛 Debug Mode</button>
+                <button id="restartBtn" class="btn btn-danger">🔄 Restart Kernel</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="editor-section">
+                <div class="cell-container">
+                    <div class="cell-header">
+                        <span class="cell-label">In [ ]:</span>
+                        <div class="cell-actions">
+                            <button class="btn-small" onclick="addCell()">+ Add Cell</button>
+                        </div>
+                    </div>
+                    <textarea id="codeEditor"></textarea>
+                    <div class="output-area" id="outputArea">
+                        <div class="output-placeholder">Output will appear here...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="debug-panel">
+                <h3>🔍 Debug Panel</h3>
+                
+                <div class="debug-controls">
+                    <button id="stepOverBtn" class="btn btn-debug" disabled>Step Over</button>
+                    <button id="stepIntoBtn" class="btn btn-debug" disabled>Step Into</button>
+                    <button id="continueBtn" class="btn btn-debug" disabled>Continue</button>
+                    <button id="stopBtn" class="btn btn-debug" disabled>Stop</button>
+                </div>
+
+                <div class="breakpoints-section">
+                    <h4>Breakpoints</h4>
+                    <p class="hint">Click on line numbers to toggle breakpoints</p>
+                    <div id="breakpointsList"></div>
+                </div>
+
+                <div class="variables-section">
+                    <h4>Variables</h4>
+                    <div id="variablesList" class="variables-grid"></div>
+                </div>
+
+                <div class="call-stack-section">
+                    <h4>Call Stack</h4>
+                    <div id="callStack"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cells-container" id="cellsContainer"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
